@@ -220,6 +220,13 @@ p {
   margin-bottom: 5px;
 }
 
+.menu-category h3 small {
+  display: block;
+  font-size: 0.8rem;
+  color: #8c8275;
+  font-weight: 400;
+}
+
 .menu-desc {
   font-size: 0.85rem;
   color: #8c8275;
