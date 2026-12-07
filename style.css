@@ -407,6 +407,41 @@ details p {
   color: #5a544e;
 }
 
+/* チネイザンの4つのポイント（FAQ内） */
+.faq-points {
+  padding: 5px 20px 15px;
+  background-color: #fdfcfb;
+  font-size: 0.9rem;
+  color: #5a544e;
+}
+
+details .faq-points-lead {
+  padding: 10px 0 5px;
+  font-weight: 500;
+  color: #51463b;
+  border-top: 1px dashed #e3dbd2;
+}
+
+.faq-points ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.faq-points li {
+  margin-bottom: 12px;
+  line-height: 1.8;
+}
+
+.faq-points li:last-child {
+  margin-bottom: 0;
+}
+
+.faq-points li strong {
+  display: block;
+  color: #51463b;
+  font-weight: 500;
+}
+
 /* ==========================================
    6. 予約ボタン（画面下部固定）
    ========================================== */
