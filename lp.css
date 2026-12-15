@@ -373,7 +373,19 @@ main { overflow: hidden; }
   border-radius: 8px;
   padding: 40px 40px 30px;
   margin-bottom: 30px;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 32px;
+  align-items: center;
 }
+.menu-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.menu-sub .menu-img { margin-bottom: 18px; }
 .menu-badge {
   position: absolute;
   top: -14px; left: 30px;
@@ -672,7 +684,7 @@ details p { padding: 0 24px 18px 56px; font-size: 14px; color: #5a514a; }
   .cta-band-price { font-size: 17px; }
   .cta-band-price b { font-size: 40px; display: block; margin: 0; }
 
-  .menu-main { padding: 32px 20px 20px; }
+  .menu-main { padding: 32px 20px 20px; grid-template-columns: 1fr; gap: 18px; }
   .menu-main h3 { font-size: 20px; }
   .price-first { display: block; width: fit-content; margin: 4px 0 0; }
 
