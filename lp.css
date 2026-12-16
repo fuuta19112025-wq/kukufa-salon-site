@@ -413,6 +413,8 @@ main { overflow: hidden; }
   color: #8c8275;
 }
 .menu-text { font-size: 14px; color: #5a514a; margin-bottom: 14px; }
+.menu-for { font-size: 13.5px; color: #5a514a; background: #faf5ee; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+.menu-for b { display: block; font-size: 12px; color: #a0785a; margin-bottom: 2px; }
 
 .price-table { width: 100%; border-collapse: collapse; }
 .price-table th, .price-table td {
