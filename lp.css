@@ -386,6 +386,7 @@ main { overflow: hidden; }
   border-radius: 6px;
 }
 .menu-sub .menu-img { margin-bottom: 18px; }
+.menu-img-wide { aspect-ratio: 3 / 2; }
 .menu-badge {
   position: absolute;
   top: -14px; left: 30px;
