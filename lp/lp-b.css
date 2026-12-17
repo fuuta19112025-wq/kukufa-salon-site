@@ -1,0 +1,392 @@
+/* ==========================================
+   くくふぁ 新LP 試作B案「宣伝寄り」（2026-12-16 夜）
+   A案（lp.css）より、
+   ・写真を全面に使ったファーストビュー
+   ・大きな値段バッジ、ボタンを何度も出す
+   ・濃い茶色の帯、大きな数字、クーポン券ふうの特典
+   で、広告らしい強さを出す。言葉は誇大にしない。
+   ========================================== */
+:root {
+  --bg: #fffaf4;
+  --cream: #f6ece0;
+  --dark: #3b2a1f;        /* 濃い茶色（帯・お悩み） */
+  --text: #3b2f26;
+  --sub: #7a6858;
+  --accent: #d0613b;      /* 強めのテラコッタ */
+  --accent-dk: #b14c2a;
+  --yellow: #ffd76a;      /* 目立たせる黄色 */
+  --line: #06c755;
+  --round: 'Zen Maru Gothic', sans-serif;
+  --sans: 'Noto Sans JP', sans-serif;
+  --num: 'Montserrat', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--sans); background: var(--bg); color: var(--text);
+  line-height: 1.85; letter-spacing: .03em; font-size: 15px;
+  padding-bottom: 76px;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+em { font-style: normal; color: var(--accent); }
+mark { background: linear-gradient(transparent 60%, var(--yellow) 60%); color: inherit; }
+.sp { display: none; }
+@media (max-width: 760px) { .sp { display: inline; } .pc { display: none; } }
+.wrap { max-width: 1000px; margin: 0 auto; }
+
+/* ---------- ボタン ---------- */
+.btn-line {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  background: var(--line); color: #fff; font-weight: 900;
+  border-radius: 999px; box-shadow: 0 5px 0 #04a045;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-line::before {
+  content: 'LINE'; font-size: .68em; font-weight: 900;
+  background: #fff; color: var(--line); border-radius: 6px; padding: 1px 6px; letter-spacing: 0;
+}
+.btn-line:hover { transform: translateY(3px); box-shadow: 0 2px 0 #04a045; }
+.btn-sm { font-size: 13px; padding: 7px 16px; box-shadow: 0 3px 0 #04a045; }
+.btn-lg { font-size: 19px; padding: 20px 30px; width: 100%; max-width: 460px; }
+/* ボタンの上を光が走る */
+.shine::after {
+  content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite;
+}
+@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+.cta-cal { display: table; margin-left: auto; margin-right: auto; margin-top: 14px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 上の帯・ヘッダー ---------- */
+.topbar {
+  background: var(--accent); color: #fff; text-align: center;
+  font-size: 13px; font-weight: 700; padding: 6px 10px; letter-spacing: .08em;
+}
+.topbar b { color: var(--yellow); font-size: 1.1em; }
+.hd {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 20px; background: rgba(255, 250, 244, .94); backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+.hd-logo { height: 76px; width: auto; } /* 2026-12-17 34px→64px→76px（本人の希望で大きく） */
+@media (max-width: 760px) { .hd-logo { height: 60px; } }
+
+/* ---------- 1. ファーストビュー ---------- */
+.fv { position: relative; min-height: 640px; display: flex; align-items: center; overflow: hidden; }
+.fv-bg {
+  position: absolute; top: 0; right: 0; width: 60%; height: 100%;
+  object-fit: cover; object-position: 28% 40%;
+}
+/* 左側を白っぽくして文字を読みやすく */
+.fv::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 40%, rgba(255,250,244,0) 54%);
+}
+.fv-inner { position: relative; z-index: 2; max-width: 1120px; width: 100%; margin: 0 auto; padding: 48px 32px; }
+.fv-tag {
+  display: inline-block; background: var(--dark); color: #fff;
+  font-size: 13px; font-weight: 700; padding: 4px 14px; margin-bottom: 18px;
+}
+.fv-catch { font-family: var(--round); font-weight: 900; color: var(--dark); line-height: 1.25; }
+.fv-catch-s { display: block; font-size: clamp(20px, 2.4vw, 28px); margin-bottom: 6px; }
+.fv-catch-l { display: block; font-size: clamp(46px, 6.4vw, 84px); letter-spacing: .02em; }
+.fv-catch-l em {
+  background: linear-gradient(transparent 68%, var(--yellow) 68%);
+}
+.fv-lead { margin-top: 18px; font-size: 17px; font-weight: 500; }
+.fv-lead b { color: var(--accent); font-size: 1.15em; }
+.fv-badges { list-style: none; display: flex; gap: 10px; margin-top: 24px; }
+.fv-badges li {
+  width: 96px; height: 96px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #fff; border: 2px solid var(--accent); color: var(--accent);
+  font-family: var(--round); font-weight: 900; font-size: 13px; line-height: 1.2; text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.fv-badges b { font-family: var(--round); font-size: 22px; }
+.fv-badges li:first-child b { font-family: var(--num); font-size: 30px; }
+.fv-badges small { font-size: 9px; white-space: nowrap; letter-spacing: 0; color: var(--sub); font-weight: 700; margin-bottom: 2px; }
+
+/* 値段の丸バッジ */
+.fv-price {
+  position: absolute; z-index: 3; right: max(32px, calc(50% - 540px)); bottom: 48px;
+  width: 210px; height: 210px; border-radius: 50%;
+  background: var(--accent); color: #fff; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 6px rgba(255,255,255,.7), 0 12px 30px rgba(120,50,20,.35);
+  transform: rotate(-6deg); animation: pop .8s cubic-bezier(.2,1.6,.4,1) .3s both;
+}
+@keyframes pop { from { transform: rotate(-6deg) scale(0); } to { transform: rotate(-6deg) scale(1); } }
+.fv-price-top { font-weight: 900; font-size: 14px; line-height: 1.3; color: var(--yellow); }
+.fv-price-old { font-size: 13px; margin-top: 4px; }
+.fv-price-old s { opacity: .85; }
+.fv-price-new { font-family: var(--num); font-weight: 800; font-size: 50px; line-height: 1.05; }
+.fv-price-new small { font-size: 24px; margin-right: 2px; }
+
+/* ファーストビュー直下のボタン */
+.cta-strip { text-align: center; padding: 28px 20px 32px; background: #fff; }
+.cta-micro { font-weight: 700; font-size: 14px; color: var(--accent); margin-bottom: 10px; }
+
+/* 流れる帯 */
+.ticker { background: var(--dark); color: #fff; overflow: hidden; padding: 12px 0; }
+.ticker-track { display: flex; width: max-content; animation: tick 28s linear infinite; }
+.ticker span { font-family: var(--round); font-weight: 700; font-size: 15px; padding: 0 28px; white-space: nowrap; }
+.ticker span::before { content: '●'; color: var(--accent); margin-right: 12px; font-size: 10px; vertical-align: middle; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- 2. お悩み ---------- */
+.worry { position: relative; background: #efe3d4; padding: 72px 24px 88px; }
+.worry-title {
+  font-family: var(--round); font-weight: 900; text-align: center;
+  font-size: clamp(26px, 3.6vw, 38px); line-height: 1.45; color: var(--dark); margin-bottom: 36px;
+}
+.worry-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: center; }
+.worry-list { list-style: none; display: grid; gap: 10px; }
+.worry-list li {
+  position: relative; background: #fff; border-radius: 12px;
+  padding: 14px 18px 14px 56px; font-size: 16px; font-weight: 500;
+  box-shadow: 0 3px 0 rgba(59,42,31,.08);
+}
+.worry-list li::before {
+  content: ''; position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: 6px; background: var(--accent);
+}
+.worry-list li::after {
+  content: ''; position: absolute; left: 25px; top: 50%;
+  width: 7px; height: 13px; border: solid #fff; border-width: 0 3px 3px 0;
+  transform: translateY(-65%) rotate(45deg);
+}
+.worry-list b { color: var(--accent-dk); background: linear-gradient(transparent 65%, #ffe9a8 65%); }
+.worry-illust { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 25%; border-radius: 50%; border: 8px solid #fff; }
+.worry-arrow {
+  position: absolute; left: 50%; bottom: -39px; transform: translateX(-50%); z-index: 2;
+  width: 0; height: 0; border-left: 70px solid transparent; border-right: 70px solid transparent;
+  border-top: 40px solid #efe3d4;
+}
+
+.answer { background: var(--dark); color: #fff; text-align: center; padding: 84px 24px 64px; }
+.answer-small { font-weight: 700; color: var(--yellow); }
+.answer-big { font-family: var(--round); font-weight: 900; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.5; margin: 6px 0 18px; }
+.answer-big em { color: var(--yellow); font-size: 1.15em; }
+.answer-text { opacity: .9; }
+
+/* ---------- 共通見出し ---------- */
+.sec { max-width: 1040px; margin: 0 auto; padding: 80px 24px; }
+.big-title {
+  font-family: var(--round); font-weight: 900; text-align: center; color: var(--dark);
+  font-size: clamp(26px, 3.6vw, 38px); line-height: 1.45; margin-bottom: 44px;
+}
+.big-title-s {
+  display: block; width: fit-content; margin: 0 auto 10px;
+  font-size: 14px; color: #fff; background: var(--accent);
+  border-radius: 999px; padding: 2px 18px; letter-spacing: .1em;
+}
+.big-title em { font-family: var(--num); font-size: 1.5em; line-height: 1; }
+.note { font-size: 12px; color: var(--sub); text-align: center; margin-top: 18px; }
+
+/* ---------- 3. 3つの理由 ---------- */
+.reason { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; margin-bottom: 56px; }
+.reason.rev img { order: 2; }
+.reason img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; box-shadow: 14px 14px 0 var(--cream); }
+.reason .reason-portrait { aspect-ratio: 3 / 4; max-width: 360px; justify-self: center; object-position: 50% 30%; }
+.reason .reason-room { object-position: 50% 30%; }
+.reason .reason-therapist { object-position: 88% 50%; } /* 横長の絵。人物が右寄りなので右側を見せる */
+.reason-no {
+  font-family: var(--num); font-weight: 800; font-size: 72px; line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px var(--accent);
+}
+.reason-no::before { content: 'POINT'; display: block; font-size: 13px; letter-spacing: .2em; color: var(--accent); -webkit-text-stroke: 0; margin-bottom: 4px; }
+.reason h3 { font-family: var(--round); font-weight: 900; font-size: 23px; line-height: 1.5; color: var(--dark); margin: 10px 0 12px; }
+
+/* ---------- 途中の予約ボタン帯 ---------- */
+.cta-band {
+  text-align: center; padding: 56px 20px;
+  background: linear-gradient(135deg, var(--accent) 0%, #e08a52 100%); color: #fff;
+}
+.cta-band-text { font-family: var(--round); font-weight: 900; font-size: clamp(22px, 3vw, 30px); line-height: 1.5; }
+.cta-band-price { margin: 10px 0 22px; font-weight: 700; }
+.cta-band-price b { font-family: var(--num); font-size: 34px; color: var(--yellow); }
+.cta-band .btn-line { box-shadow: 0 5px 0 #04a045, 0 10px 24px rgba(0,0,0,.18); }
+
+/* ---------- 4. お客様の声 ---------- */
+.voice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.voice-list-2 { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin: 0 auto; }
+.voice-item {
+  position: relative; background: #fff; border-radius: 18px; padding: 44px 22px 22px;
+  box-shadow: 0 6px 20px rgba(59,42,31,.08);
+}
+.voice-item::before {
+  content: '“'; position: absolute; top: -6px; left: 18px;
+  font-family: Georgia, serif; font-size: 80px; line-height: 1; color: var(--accent);
+}
+.voice-item blockquote { font-family: var(--round); font-weight: 700; font-size: 17px; line-height: 1.7; }
+.voice-item figcaption { margin-top: 12px; font-size: 13px; color: var(--sub); text-align: right; }
+.ph-voice { background: var(--cream); color: var(--sub); border: 2px dashed #e0cfbc; box-shadow: none; }
+.ph-voice::before { color: #d9c6b2; }
+
+/* ---------- 5. 当日の流れ ---------- */
+.flow-list { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+.flow-list li {
+  position: relative; background: #fff; border-radius: 16px; padding: 20px 14px;
+  text-align: center; border-top: 5px solid var(--accent);
+  box-shadow: 0 4px 14px rgba(59,42,31,.06); font-size: 13px;
+}
+.flow-list li:not(:last-child)::after {
+  content: '▶'; position: absolute; right: -13px; top: 50%; transform: translateY(-50%);
+  color: var(--accent); font-size: 12px; z-index: 1;
+}
+.flow-no { font-family: var(--num); font-weight: 700; font-size: 11px; color: var(--accent); letter-spacing: .1em; }
+.flow-no b { display: block; font-size: 30px; line-height: 1.1; }
+.flow-list h3 { font-family: var(--round); font-weight: 900; font-size: 16px; color: var(--dark); margin: 4px 0 6px; }
+
+/* ---------- 6. クーポン ---------- */
+.offer { padding-top: 40px; }
+.coupon {
+  position: relative; max-width: 620px; margin: 0 auto; text-align: center;
+  background: #fff; border: 3px dashed var(--accent); border-radius: 24px;
+  padding: 44px 28px 36px; box-shadow: 0 0 0 10px #fff, 0 16px 40px rgba(176,76,42,.22);
+}
+.coupon-ribbon {
+  position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+  background: var(--dark); color: #fff; font-weight: 900; white-space: nowrap;
+  padding: 6px 26px; border-radius: 999px; font-size: 15px;
+}
+.coupon-off { font-family: var(--round); font-weight: 900; font-size: 26px; color: var(--accent); }
+.coupon-off b { font-family: var(--num); font-size: 56px; line-height: 1; }
+.coupon-menu { font-family: var(--round); font-weight: 900; font-size: 26px; color: var(--dark); margin-top: 6px; }
+.coupon-menu span { font-size: 18px; background: var(--dark); color: #fff; border-radius: 6px; padding: 0 8px; margin-left: 6px; vertical-align: middle; }
+.coupon-sub { font-size: 13px; color: var(--sub); }
+.coupon-price { margin: 14px 0 24px; display: flex; justify-content: center; align-items: baseline; gap: 10px; }
+.coupon-price s { color: var(--sub); }
+.coupon-arrow { color: var(--accent); font-size: 14px; }
+.coupon-price b { font-family: var(--num); font-weight: 800; font-size: 68px; line-height: 1; color: var(--accent); }
+.coupon-price small { font-size: 30px; }
+
+/* ---------- 7. よくある質問・サロン情報 ---------- */
+.faq details {
+  background: #fff; border-radius: 14px; margin: 0 auto 10px; padding: 0 22px; max-width: 760px;
+  border: 1px solid #eee1d2;
+}
+.faq summary {
+  list-style: none; cursor: pointer; padding: 16px 28px 16px 0; position: relative;
+  font-family: var(--round); font-weight: 900; color: var(--dark);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: 'Q.'; color: var(--accent); margin-right: 10px; font-family: var(--num); }
+.faq summary::after { content: '＋'; position: absolute; right: 0; color: var(--accent); }
+.faq details[open] summary::after { content: '－'; }
+.faq details p { padding-bottom: 18px; font-size: 14px; }
+.info { max-width: 760px; margin: 48px auto 0; background: var(--cream); border-radius: 18px; padding: 28px; }
+.info-title { font-family: var(--round); text-align: center; color: var(--dark); margin-bottom: 12px; }
+.info table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.info th, .info td { text-align: left; padding: 10px 6px; border-top: 1px solid #e3d3c1; vertical-align: top; }
+.info th { width: 6.5em; color: var(--sub); font-weight: 500; }
+.info small { color: var(--sub); }
+.info-more { text-align: center; margin-top: 14px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- 締め ---------- */
+.final { position: relative; text-align: center; padding: 96px 24px; color: #fff; overflow: hidden; }
+.final-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.final::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(59,42,31,.72); }
+.final-inner { position: relative; z-index: 2; }
+.final-catch { font-family: var(--round); font-weight: 900; font-size: clamp(28px, 4vw, 44px); line-height: 1.45; }
+.final-price { margin: 12px 0 26px; font-weight: 700; }
+.final-price b { font-family: var(--num); font-size: 36px; color: var(--yellow); }
+
+/* ---------- 毎月先着5名様限定の札（2026-12-17） ---------- */
+.limit {
+  display: inline-block; background: var(--yellow); color: var(--dark);
+  font-weight: 900; font-size: 12px; line-height: 1.4; letter-spacing: .04em;
+  border-radius: 999px; padding: 2px 10px; vertical-align: middle;
+}
+.limit b { color: #d6452b; font-family: var(--num); font-size: 1.3em; }
+.topbar .limit b { color: #d6452b; }
+.limit-lg { font-size: 16px; padding: 5px 18px; margin-bottom: 4px; }
+.fv-price-limit {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg);
+  background: var(--yellow); color: var(--dark); white-space: nowrap;
+  font-weight: 900; font-size: 13px; border-radius: 999px; padding: 3px 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,.18);
+}
+.fv-price-limit b { color: #d6452b; font-family: var(--num); font-size: 1.35em; }
+.coupon-limit {
+  display: inline-block; margin: -8px 0 22px; padding: 6px 20px;
+  border: 2px solid #d6452b; color: #d6452b; border-radius: 8px;
+  font-family: var(--round); font-weight: 900; font-size: 18px; transform: rotate(-2deg);
+}
+.coupon-limit b { font-family: var(--num); font-size: 1.5em; line-height: 1; }
+@media (max-width: 760px) {
+  .fv-price-limit { font-size: 10px; padding: 2px 8px; top: -10px; }
+  .limit-lg { font-size: 14px; }
+  .coupon-limit { font-size: 16px; }
+}
+
+.ft { text-align: center; padding: 40px 24px; font-size: 13px; color: var(--sub); }
+.ft-logo { height: 40px; width: auto; margin: 0 auto 10px; }
+.ft-copy { margin-top: 10px; font-size: 11px; }
+
+/* ---------- 下の固定バー ---------- */
+.fixbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.96); box-shadow: 0 -4px 16px rgba(0,0,0,.1);
+}
+.fixbar a { border-radius: 999px; text-align: center; font-weight: 900; padding: 12px 8px; font-size: 14px; }
+.fixbar-cal { flex: 1; border: 2px solid var(--dark); color: var(--dark); }
+.fixbar-line { flex: 2.3; background: var(--line); color: #fff; box-shadow: 0 3px 0 #04a045; }
+.fixbar-line b { color: var(--yellow); font-size: 1.15em; }
+
+/* ---------- ふわっと出る動き ---------- */
+.fade { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.fade.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fade { opacity: 1; transform: none; transition: none; }
+  .shine::after, .ticker-track, .fv-price { animation: none; }
+}
+
+/* ---------- スマホ ---------- */
+@media (max-width: 760px) {
+  body { font-size: 14.5px; }
+  .topbar { font-size: 12px; }
+  .fv { min-height: 0; flex-direction: column; align-items: stretch; }
+  .fv-bg { position: relative; width: 100%; height: 300px; object-position: 35% 30%; }
+  .fv::before { top: 220px; background: linear-gradient(180deg, rgba(255,250,244,0) 0, var(--bg) 80px); }
+  .fv-inner { padding: 0 18px 28px; margin-top: -40px; text-align: center; }
+  .fv-tag { font-size: 12px; }
+  .fv-catch-l { font-size: 44px; }
+  .fv-lead { font-size: 15px; }
+  .fv-badges { justify-content: center; }
+  .fv-badges li { width: 88px; height: 88px; }
+  .fv-badges b { font-size: 16px; }
+  .fv-price { width: 128px; height: 128px; right: 12px; top: 14px; bottom: auto; }
+  .fv-price-top { font-size: 11px; }
+  .fv-price-old { font-size: 10px; margin-top: 0; }
+  .fv-price-new { font-size: 32px; }
+  .fv-price-new small { font-size: 16px; }
+  .btn-lg { font-size: 16px; padding: 17px 12px; white-space: nowrap; }
+  .worry { padding: 56px 16px 72px; }
+  .worry-grid { grid-template-columns: 1fr; }
+  .worry-illust { width: 64%; margin: 0 auto; grid-row: 1; }
+  .worry-list li { font-size: 15px; }
+  .sec { padding: 60px 18px; }
+  .reason, .reason.rev { grid-template-columns: 1fr; gap: 16px; }
+  .reason.rev img { order: 0; }
+  .reason-no { font-size: 56px; }
+  .reason h3 { font-size: 20px; }
+  .voice-list { grid-template-columns: 1fr; }
+  .flow-list { grid-template-columns: 1fr; gap: 18px; }
+  .flow-list li { display: grid; grid-template-columns: 64px 1fr; text-align: left; column-gap: 12px; align-items: center; }
+  .flow-list li .flow-no { grid-row: span 2; text-align: center; }
+  .flow-list li:not(:last-child)::after { content: '▼'; right: auto; left: 50%; top: auto; bottom: -16px; transform: translateX(-50%); }
+  .coupon { padding: 44px 14px 32px; }
+  .coupon-off b { font-size: 44px; }
+  .coupon-menu { font-size: 21px; }
+  .coupon-price b { font-size: 54px; }
+}
+@media (min-width: 761px) {
+  body { padding-bottom: 0; }
+  .fixbar { display: none; }
+}
